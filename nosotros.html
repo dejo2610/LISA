@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+  http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: blob: https://images.unsplash.com;
+    connect-src 'self' https://wibuanzmxkkdcaexbpnk.supabase.co;
+    frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  "
+  />
+  <title>Luthería Internacional San Agustín | Sobre nosotros</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700;900&display=swap');
+
+    :root {
+      --blanco-premium: #F7F4EA;
+      --negro-profundo: #141414;
+      --ambar: #B6B541;
+      --lisboa: #EE772F;
+      --indigo-pastel: #878EB8;
+
+      --paper: var(--blanco-premium);
+      --ink: var(--negro-profundo);
+      --ink-soft: rgba(20, 20, 20, 0.68);
+      --white-soft: rgba(247, 244, 234, 0.78);
+      --line: rgba(20, 20, 20, 0.14);
+      --line-light: rgba(247, 244, 234, 0.18);
+      --shadow: 0 24px 70px rgba(20, 20, 20, 0.13);
+      --display: 'SLT The Roman Edition', 'Cormorant Garamond', Georgia, serif;
+      --body: 'Lato', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(182, 181, 65, 0.14), transparent 28%),
+        radial-gradient(circle at 84% 4%, rgba(135, 142, 184, 0.20), transparent 30%),
+        radial-gradient(circle at 88% 90%, rgba(238, 119, 47, 0.10), transparent 26%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 234, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-name span {
+      display: block;
+      font-style: italic;
+      font-size: 1.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(20, 20, 20, 0.74);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--lisboa);
+      transition: width 0.24s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      align-items: stretch;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: calc(100vh - 82px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 8vw 88px max(40px, calc((100vw - 1180px) / 2));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::before {
+      content: 'SA';
+      position: absolute;
+      right: 2vw;
+      bottom: -9rem;
+      font-family: var(--display);
+      font-size: 25rem;
+      color: rgba(247, 244, 234, 0.035);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      margin-bottom: 24px;
+      color: var(--ambar);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 44px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      line-height: 1.02;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      font-size: clamp(3.8rem, 8vw, 8.2rem);
+      letter-spacing: -0.055em;
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      color: var(--indigo-pastel);
+      font-style: italic;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      color: var(--white-soft);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--lisboa);
+      color: var(--paper);
+      border-color: var(--lisboa);
+    }
+
+    .btn-primary:hover {
+      background: #c95d20;
+      border-color: #c95d20;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--paper);
+      border-color: var(--line-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.05), rgba(20, 20, 20, 0.46)),
+        url('https://images.unsplash.com/photo-1519683109079-d5f539e1542f?auto=format&fit=crop&w=1500&q=82') center/cover;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(0deg, rgba(20, 20, 20, 0.72), transparent);
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      z-index: 2;
+      width: min(360px, calc(100% - 80px));
+      padding: 26px;
+      background: rgba(247, 244, 234, 0.92);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .section-dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .section-indigo {
+      background: var(--indigo-pastel);
+      color: var(--paper);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .section-kicker {
+      color: var(--lisboa);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-dark .section-kicker,
+    .section-indigo .section-kicker {
+      color: var(--ambar);
+    }
+
+    .section-head h2 {
+      font-size: clamp(3rem, 5.6vw, 6rem);
+      letter-spacing: -0.045em;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      max-width: 620px;
+    }
+
+    .section-dark .section-head p,
+    .section-indigo .section-head p {
+      color: var(--white-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .section-dark .services-grid {
+      border-color: var(--line-light);
+    }
+
+    .service {
+      min-height: 280px;
+      padding: 32px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 246, 0.45);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .service:hover {
+      background: rgba(255, 253, 246, 0.86);
+      transform: translateY(-4px);
+    }
+
+    .service-number {
+      font-family: var(--display);
+      font-size: 3.2rem;
+      line-height: 1;
+      color: var(--indigo-pastel);
+      margin-bottom: 28px;
+    }
+
+    .service h3 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .service p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .instruments-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+    }
+
+    .instrument-feature {
+      min-height: 680px;
+      padding: 34px;
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.25), rgba(20, 20, 20, 0.78)),
+        url('https://images.unsplash.com/photo-1465821185615-20b3c2fbf41b?auto=format&fit=crop&w=1200&q=82') center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .instrument-feature h3 {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+
+    .instrument-feature p {
+      color: var(--white-soft);
+      max-width: 420px;
+    }
+
+    .instrument-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .instrument-card {
+      min-height: 328px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .instrument-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.02), rgba(20, 20, 20, 0.78));
+      z-index: 1;
+    }
+
+    .instrument-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .instrument-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .instrument-card h3,
+    .instrument-card span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .instrument-card h3 {
+      align-self: end;
+      font-size: 2.3rem;
+    }
+
+    .instrument-card span {
+      width: max-content;
+      color: var(--ambar);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .teachers-grid,
+    .videos-grid,
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .teacher-card,
+    .video-card,
+    .store-card {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .teacher-image {
+      height: 340px;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(0.14) contrast(1.04);
+    }
+
+    .teacher-content,
+    .video-content,
+    .store-card {
+      padding: 28px;
+    }
+
+    .teacher-content h3,
+    .video-content h3,
+    .store-card h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .role,
+    .tag {
+      color: var(--lisboa);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .teacher-content p,
+    .video-content p,
+    .store-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .store-card {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 6px solid var(--lisboa);
+    }
+
+    .store-card:nth-child(2) {
+      border-top-color: var(--indigo-pastel);
+    }
+
+    .store-card:nth-child(3) {
+      border-top-color: var(--ambar);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      margin-top: 20px;
+      color: var(--lisboa);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(238, 119, 47, 0.45);
+    }
+
+
+    .cordi-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cordi-copy p {
+      color: var(--white-soft);
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .cordi-image-card {
+      position: relative;
+      padding: 18px;
+      background: rgba(247, 244, 234, 0.10);
+      border: 1px solid rgba(247, 244, 234, 0.24);
+      box-shadow: var(--shadow);
+    }
+
+    .cordi-image-card::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 28px;
+      width: 72px;
+      height: 72px;
+      border-left: 3px solid var(--ambar);
+      border-top: 3px solid var(--ambar);
+      opacity: 0.85;
+    }
+
+    .cordi-image-card img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      filter: saturate(0.94) contrast(1.04);
+    }
+
+    .cordi-caption {
+      margin-top: 14px;
+      color: var(--white-soft);
+      font-size: 0.86rem;
+      letter-spacing: 0.03em;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      min-height: 680px;
+    }
+
+    .about-image {
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.04), rgba(20, 20, 20, 0.56)),
+        url('https://images.unsplash.com/photo-1581368135153-a506cf13b1e1?auto=format&fit=crop&w=1200&q=82') center/cover;
+    }
+
+    .about-copy {
+      padding: 90px max(40px, calc((100vw - 1180px) / 2)) 90px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--paper);
+    }
+
+    .about-copy h2 {
+      font-size: clamp(3rem, 5.8vw, 6.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .about-copy p {
+      max-width: 620px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .ornament {
+      width: 112px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lisboa), var(--ambar), var(--indigo-pastel));
+      margin-bottom: 28px;
+    }
+
+
+    .cordi-panel {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 56px);
+      border-left: 6px solid var(--ambar);
+    }
+
+    .cordi-panel h3 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 20px;
+    }
+
+    .cordi-panel p {
+      color: var(--ink-soft);
+      max-width: 880px;
+      margin-bottom: 18px;
+    }
+
+    .cordi-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      padding: 38px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fffdf6;
+      color: var(--ink);
+      padding: 15px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--lisboa);
+      box-shadow: 0 0 0 4px rgba(238, 119, 47, 0.12);
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-box {
+      padding: 28px;
+      background: rgba(247, 244, 234, 0.08);
+      border: 1px solid var(--line-light);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--paper);
+    }
+
+    .info-box p {
+      color: var(--white-soft);
+    }
+
+    .footer {
+      padding: 34px 0;
+      background: var(--ink);
+      color: var(--white-soft);
+      border-top: 1px solid var(--line-light);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer .brand-mark {
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .footer .brand-name {
+      color: var(--paper);
+      font-size: 1.15rem;
+    }
+
+    .footer .brand-name span {
+      font-size: 1.45rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 6px;
+      }
+
+      .hero-grid,
+      .section-head,
+      .instruments-layout,
+      .about,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cordi-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 80px 40px;
+      }
+
+      .hero-grid {
+        min-height: auto;
+      }
+
+      .services-grid,
+      .teachers-grid,
+      .videos-grid,
+      .store-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-copy {
+        padding: 80px 40px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .brand-name {
+        font-size: 1.2rem;
+      }
+
+      .brand-name span {
+        font-size: 1.5rem;
+      }
+
+      .hero-copy {
+        padding: 72px 24px;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 17vw, 5rem);
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .services-grid,
+      .instrument-grid,
+      .teachers-grid,
+      .videos-grid,
+      .store-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .instrument-feature {
+        min-height: 520px;
+      }
+
+      .hero-actions,
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .cordi-image-card {
+        padding: 12px;
+      }
+
+      .cordi-image-card::before {
+        left: -8px;
+        top: 18px;
+        width: 48px;
+        height: 48px;
+      }
+    }
+
+
+    /* ===== Página Sobre Nosotros ===== */
+    .about-page-hero {
+      min-height: 540px;
+      display: grid;
+      align-items: center;
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(20, 20, 20, 0.94), rgba(20, 20, 20, 0.76), rgba(20, 20, 20, 0.32)),
+        url('https://images.unsplash.com/photo-1519683109079-d5f539e1542f?auto=format&fit=crop&w=1600&q=82') center/cover;
+      z-index: 0;
+    }
+
+    .about-page-hero::after {
+      content: 'Historia';
+      position: absolute;
+      right: -1rem;
+      bottom: -6rem;
+      font-family: var(--display);
+      font-size: clamp(8rem, 20vw, 22rem);
+      color: rgba(247, 244, 234, 0.045);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .about-page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 96px 0;
+    }
+
+    .about-page-hero-content h1 {
+      font-size: clamp(3.8rem, 8vw, 8rem);
+      margin-bottom: 24px;
+    }
+
+    .about-page-hero-content p {
+      max-width: 650px;
+      color: var(--white-soft);
+      font-size: 1.05rem;
+      margin-bottom: 34px;
+    }
+
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .about-story-card {
+      position: sticky;
+      top: 112px;
+      padding: 34px;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .about-story-card h3 {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+
+    .about-story-card p {
+      color: var(--white-soft);
+      margin-bottom: 20px;
+    }
+
+    .about-story-card .ornament {
+      margin-bottom: 24px;
+    }
+
+    .about-text-block {
+      display: grid;
+      gap: 26px;
+    }
+
+    .about-text-panel {
+      padding: 34px;
+      background: rgba(255, 253, 246, 0.66);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 42px rgba(20, 20, 20, 0.06);
+    }
+
+    .about-text-panel h2 {
+      font-size: clamp(2.4rem, 4.3vw, 4.4rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .about-text-panel p {
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .value-card {
+      min-height: 230px;
+      padding: 30px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 246, 0.48);
+    }
+
+    .value-card span {
+      display: block;
+      font-family: var(--display);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--indigo-pastel);
+      margin-bottom: 22px;
+    }
+
+    .value-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .cta-band {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 76px 0;
+    }
+
+    .cta-band-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(2.8rem, 5vw, 5.4rem);
+      letter-spacing: -0.045em;
+      margin-bottom: 14px;
+    }
+
+    .cta-band p {
+      max-width: 690px;
+      color: var(--white-soft);
+    }
+
+    @media (max-width: 1040px) {
+      .about-story-grid,
+      .cta-band-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .about-story-card {
+        position: static;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about-page-hero-content {
+        padding: 72px 0;
+      }
+
+      .about-story-grid {
+        gap: 28px;
+      }
+
+      .about-story-card,
+      .about-text-panel,
+      .value-card {
+        padding: 24px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-band-inner .btn {
+        width: 100%;
+      }
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(247, 244, 234, 0.24);
+      color: rgba(247, 244, 234, 0.78);
+      background: transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: var(--negro-profundo);
+      background: var(--ambar);
+      border-color: var(--ambar);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      fill: currentColor;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html#inicio" class="brand" aria-label="Inicio Luthería Internacional San Agustín">
+        <span class="brand-mark"><img src="assets/logo_san_agustin_transparent.png" alt="Logo Luthería Internacional San Agustín"></span>
+        <span class="brand-name">Luthería Internacional <span>San Agustín</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#instrumentos">Instrumentos</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="index.html#cordi">CORDI</a>
+        <a href="index.html#profesores">Profesores</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sobre-nosotros">
+    <section class="about-page-hero">
+      <div class="container about-page-hero-content fade-up">
+        <p class="eyebrow">Sobre nosotros</p>
+        <h1>Luthería Internacional <em>San Agustín</em></h1>
+        <p>Una empresa nacional dedicada a apoyar al músico costarricense desde el nivel elemental hasta el nivel avanzado, combinando oficio, servicio especializado y compromiso con la educación musical.</p>
+        <a href="index.html#contacto" class="btn btn-primary">Contáctenos <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-story-grid">
+        <aside class="about-story-card fade-up">
+          <p class="section-kicker">Nuestra esencia</p>
+          <h3>Apoyo al músico y a la educación musical costarricense</h3>
+          <div class="ornament"></div>
+          <p>Trabajamos para colaborar de manera indirecta con la educación musical en Costa Rica, apoyando a estudiantes, docentes e intérpretes en distintas etapas de su formación.</p>
+          <a href="index.html#contacto" class="text-link">Solicitar información <span>→</span></a>
+        </aside>
+
+        <div class="about-text-block">
+          <article class="about-text-panel fade-up">
+            <h2>Una empresa nacional al servicio de la música</h2>
+            <p>Luthería Internacional San Agustín es una empresa nacional cuyo objetivo principal es colaborar de manera indirecta con la educación musical costarricense, apoyando al músico desde el nivel elemental hasta el nivel avanzado.</p>
+            <p>Estamos a disposición de músicos, estudiantes, profesores e instituciones, ya sea al por mayor o al detalle. Si necesita más información, contáctenos y con gusto le atenderemos.</p>
+          </article>
+
+          <article class="about-text-panel fade-up">
+            <h2>Taller especializado</h2>
+            <p>Contamos con un taller de mantenimiento de instrumentos musicales especializado en partes, repuestos y accesorios necesarios para brindar un servicio de alta calidad.</p>
+            <p>Nuestro enfoque combina diagnóstico, experiencia técnica y selección adecuada de componentes para atender las necesidades de cada instrumento y de cada músico.</p>
+          </article>
+
+          <article class="about-text-panel fade-up">
+            <h2>Inventario y fabricantes</h2>
+            <p>Trabajamos directamente con fabricantes de instrumentos porque conocemos el proceso de fabricación y el valor de cada detalle en la construcción musical.</p>
+            <p>Nuestro inventario nos hace únicos en el mercado nacional: proveemos instrumentos y accesorios de fabricantes europeos, estadounidenses y orientales, con una oferta pensada para distintos niveles y necesidades.</p>
+          </article>
+
+          <article class="about-text-panel fade-up">
+            <h2>Garantía y atención</h2>
+            <p>Todos nuestros productos y servicios están garantizados. Nuestro compromiso es ofrecer una atención clara, cercana y responsable antes, durante y después de cada servicio o compra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-indigo">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Compromiso</p>
+            <h2>Lo que nos diferencia</h2>
+          </div>
+          <p>Nuestra propuesta une servicio técnico, acceso a productos especializados y una visión de apoyo continuo al desarrollo musical.</p>
+        </div>
+
+        <div class="values-grid fade-up">
+          <article class="value-card">
+            <span>01</span>
+            <h3>Educación</h3>
+            <p>Apoyamos al músico desde su formación inicial hasta etapas avanzadas.</p>
+          </article>
+          <article class="value-card">
+            <span>02</span>
+            <h3>Especialización</h3>
+            <p>Trabajamos con instrumentos, partes, repuestos y accesorios de cuerda.</p>
+          </article>
+          <article class="value-card">
+            <span>03</span>
+            <h3>Inventario</h3>
+            <p>Ofrecemos productos seleccionados de fabricantes internacionales.</p>
+          </article>
+          <article class="value-card">
+            <span>04</span>
+            <h3>Garantía</h3>
+            <p>Respaldamos nuestros productos y servicios con atención responsable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner fade-up">
+        <div>
+          <p class="section-kicker">Atención personalizada</p>
+          <h2>¿Necesita más información?</h2>
+          <p>Contáctenos y con gusto le atenderemos para orientarle sobre productos, servicios, mantenimiento o asesoría especializada.</p>
+        </div>
+        <a href="index.html#contacto" class="btn btn-primary">Ir a contacto <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html#inicio" class="brand" aria-label="Inicio Luthería Internacional San Agustín">
+        <span class="brand-mark"><img src="assets/logo_san_agustin_transparent.png" alt="Logo Luthería Internacional San Agustín"></span>
+        <span class="brand-name">Luthería Internacional <span>San Agustín</span></span>
+      </a>
+      <p>© 2026 Luthería Internacional San Agustín. Todos los derechos reservados.</p>
+      <div class="socials" aria-label="Redes sociales">
+        <a class="social-link" href="https://wa.me/50662845319" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.03 4.2a7.7 7.7 0 0 0-6.58 11.69l-.78 2.86 2.93-.77A7.7 7.7 0 1 0 12.03 4.2Zm0 1.55a6.15 6.15 0 1 1-3.13 11.45l-.22-.13-1.77.47.47-1.72-.15-.24a6.15 6.15 0 0 1 4.8-9.83Zm-2.1 2.9c-.13 0-.35.05-.54.26-.19.21-.71.69-.71 1.68 0 .99.73 1.95.83 2.08.1.14 1.4 2.23 3.47 3.03 1.72.68 2.07.54 2.45.51.37-.04 1.2-.49 1.37-.96.17-.47.17-.87.12-.96-.05-.09-.19-.14-.4-.24-.21-.1-1.24-.61-1.43-.68-.19-.07-.34-.1-.48.1-.14.21-.55.68-.68.82-.12.14-.25.16-.46.05-.21-.1-.89-.33-1.69-1.05-.62-.55-1.05-1.24-1.17-1.45-.12-.21-.01-.32.1-.43.1-.1.21-.24.32-.37.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.37-.05-.1-.48-1.16-.66-1.58-.17-.41-.35-.35-.48-.36h-.42Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link" href="https://www.instagram.com/lutheriasanagustin?igsh=MXR5ZGh2Mjd1a2hrMA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.4 4.4h9.2a3 3 0 0 1 3 3v9.2a3 3 0 0 1-3 3H7.4a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3Zm0 1.6A1.4 1.4 0 0 0 6 7.4v9.2A1.4 1.4 0 0 0 7.4 18h9.2a1.4 1.4 0 0 0 1.4-1.4V7.4A1.4 1.4 0 0 0 16.6 6H7.4Zm4.6 2.55a3.45 3.45 0 1 1 0 6.9 3.45 3.45 0 0 1 0-6.9Zm0 1.55a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8Zm4.1-2.4a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link" href="https://www.facebook.com/share/1BZLFK9szE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.45 20v-7.25h2.43l.36-2.83h-2.79V8.12c0-.82.23-1.38 1.4-1.38h1.5V4.2a19.6 19.6 0 0 0-2.18-.12c-2.16 0-3.64 1.32-3.64 3.75v2.09H8.08v2.83h2.45V20h2.92Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    elements.forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>

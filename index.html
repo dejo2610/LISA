@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+  http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: blob: https://upload.wikimedia.org https://images.metmuseum.org https://images.unsplash.com;
+    connect-src 'self' https://wibuanzmxkkdcaexbpnk.supabase.co;
+    frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+  "
+  />
+  <title>Luthería San Agustín | Inicio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700;900&display=swap');
+
+    :root {
+      --blanco-premium: #F7F4EA;
+      --negro-profundo: #141414;
+      --ambar: #B6B541;
+      --lisboa: #EE772F;
+      --indigo-pastel: #878EB8;
+
+      --paper: var(--blanco-premium);
+      --ink: var(--negro-profundo);
+      --ink-soft: rgba(20, 20, 20, 0.68);
+      --white-soft: rgba(247, 244, 234, 0.78);
+      --line: rgba(20, 20, 20, 0.14);
+      --line-light: rgba(247, 244, 234, 0.18);
+      --shadow: 0 24px 70px rgba(20, 20, 20, 0.13);
+      --display: 'SLT The Roman Edition', 'Cormorant Garamond', Georgia, serif;
+      --body: 'Lato', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(182, 181, 65, 0.14), transparent 28%),
+        radial-gradient(circle at 84% 4%, rgba(135, 142, 184, 0.20), transparent 30%),
+        radial-gradient(circle at 88% 90%, rgba(238, 119, 47, 0.10), transparent 26%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 234, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-name span {
+      display: block;
+      font-style: italic;
+      font-size: 1.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(20, 20, 20, 0.74);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--lisboa);
+      transition: width 0.24s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      display: grid;
+      align-items: stretch;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: calc(100vh - 82px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 8vw 88px max(40px, calc((100vw - 1180px) / 2));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::before {
+      content: 'SA';
+      position: absolute;
+      right: 2vw;
+      bottom: -9rem;
+      font-family: var(--display);
+      font-size: 25rem;
+      color: rgba(247, 244, 234, 0.035);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      margin-bottom: 24px;
+      color: var(--ambar);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 44px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      line-height: 1.02;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      font-size: clamp(3.8rem, 8vw, 8.2rem);
+      letter-spacing: -0.055em;
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      color: var(--indigo-pastel);
+      font-style: italic;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      color: var(--white-soft);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--lisboa);
+      color: var(--paper);
+      border-color: var(--lisboa);
+    }
+
+    .btn-primary:hover {
+      background: #c95d20;
+      border-color: #c95d20;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--paper);
+      border-color: var(--line-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.05), rgba(20, 20, 20, 0.46)),
+        url('https://images.unsplash.com/photo-1519683109079-d5f539e1542f?auto=format&fit=crop&w=1500&q=82') center/cover;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(0deg, rgba(20, 20, 20, 0.72), transparent);
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      z-index: 2;
+      width: min(360px, calc(100% - 80px));
+      padding: 26px;
+      background: rgba(247, 244, 234, 0.92);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .section-dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .section-indigo {
+      background: var(--indigo-pastel);
+      color: var(--paper);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .section-kicker {
+      color: var(--lisboa);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-dark .section-kicker,
+    .section-indigo .section-kicker {
+      color: var(--ambar);
+    }
+
+    .section-head h2 {
+      font-size: clamp(3rem, 5.6vw, 6rem);
+      letter-spacing: -0.045em;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      max-width: 620px;
+    }
+
+    .section-dark .section-head p,
+    .section-indigo .section-head p {
+      color: var(--white-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .section-dark .services-grid {
+      border-color: var(--line-light);
+    }
+
+    .service {
+      min-height: 280px;
+      padding: 32px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 246, 0.45);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .service:hover {
+      background: rgba(255, 253, 246, 0.86);
+      transform: translateY(-4px);
+    }
+
+    .service-number {
+      font-family: var(--display);
+      font-size: 3.2rem;
+      line-height: 1;
+      color: var(--indigo-pastel);
+      margin-bottom: 28px;
+    }
+
+    .service h3 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .service p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .instruments-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+    }
+
+    .instrument-feature {
+      min-height: 680px;
+      padding: 34px;
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.25), rgba(20, 20, 20, 0.78)),
+        url('assets/Persona.jpg') center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .instrument-feature h3 {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+
+    .instrument-feature p {
+      color: var(--white-soft);
+      max-width: 420px;
+    }
+
+    .instrument-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .instrument-card {
+      min-height: 328px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .instrument-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.02), rgba(20, 20, 20, 0.78));
+      z-index: 1;
+    }
+
+    .instrument-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .instrument-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .instrument-card h3,
+    .instrument-card span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .instrument-card h3 {
+      align-self: end;
+      font-size: 2.3rem;
+    }
+
+    .instrument-card span {
+      width: max-content;
+      color: var(--ambar);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .teachers-grid,
+    .videos-grid,
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .teacher-card,
+    .video-card,
+    .store-card {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .teacher-image {
+      height: 340px;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(0.14) contrast(1.04);
+    }
+
+    .teacher-content,
+    .video-content,
+    .store-card {
+      padding: 28px;
+    }
+
+    .teacher-content h3,
+    .video-content h3,
+    .store-card h3 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .role,
+    .tag {
+      color: var(--lisboa);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .teacher-content p,
+    .video-content p,
+    .store-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .store-card {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 6px solid var(--lisboa);
+    }
+
+    .store-card:nth-child(2) {
+      border-top-color: var(--indigo-pastel);
+    }
+
+    .store-card:nth-child(3) {
+      border-top-color: var(--ambar);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      margin-top: 20px;
+      color: var(--lisboa);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(238, 119, 47, 0.45);
+    }
+
+
+
+    .instrument-selection {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .selection-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+      padding: clamp(32px, 5vw, 58px);
+      background: rgba(255, 253, 246, 0.72);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .selection-panel::after {
+      content: '♪';
+      position: absolute;
+      right: 34px;
+      bottom: -42px;
+      font-family: var(--display);
+      font-size: clamp(8rem, 14vw, 11rem);
+      line-height: 1;
+      color: rgba(135, 142, 184, 0.16);
+      pointer-events: none;
+    }
+
+    .selection-panel h2 {
+      font-size: clamp(2.8rem, 5vw, 5.4rem);
+      letter-spacing: -0.045em;
+      margin-bottom: 18px;
+    }
+
+    .selection-panel p {
+      color: var(--ink-soft);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .selection-quote {
+      padding-left: 24px;
+      border-left: 3px solid var(--lisboa);
+      position: relative;
+      z-index: 1;
+    }
+
+    .selection-quote strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+
+    .cordi-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cordi-copy p {
+      color: var(--white-soft);
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .cordi-image-card {
+      position: relative;
+      padding: 18px;
+      background: rgba(247, 244, 234, 0.10);
+      border: 1px solid rgba(247, 244, 234, 0.24);
+      box-shadow: var(--shadow);
+    }
+
+    .cordi-image-card::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 28px;
+      width: 72px;
+      height: 72px;
+      border-left: 3px solid var(--ambar);
+      border-top: 3px solid var(--ambar);
+      opacity: 0.85;
+    }
+
+    .cordi-image-card img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      filter: saturate(0.94) contrast(1.04);
+    }
+
+    .cordi-caption {
+      margin-top: 14px;
+      color: var(--white-soft);
+      font-size: 0.86rem;
+      letter-spacing: 0.03em;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      min-height: 680px;
+    }
+
+    .about-image {
+      background:
+        linear-gradient(180deg, rgba(20, 20, 20, 0.04), rgba(20, 20, 20, 0.56)),
+        url('https://images.unsplash.com/photo-1581368135153-a506cf13b1e1?auto=format&fit=crop&w=1200&q=82') center/cover;
+    }
+
+    .about-copy {
+      padding: 90px max(40px, calc((100vw - 1180px) / 2)) 90px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--paper);
+    }
+
+    .about-copy h2 {
+      font-size: clamp(3rem, 5.8vw, 6.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .about-copy p {
+      max-width: 620px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .ornament {
+      width: 112px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lisboa), var(--ambar), var(--indigo-pastel));
+      margin-bottom: 28px;
+    }
+
+
+    .cordi-panel {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 56px);
+      border-left: 6px solid var(--ambar);
+    }
+
+    .cordi-panel h3 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 20px;
+    }
+
+    .cordi-panel p {
+      color: var(--ink-soft);
+      max-width: 880px;
+      margin-bottom: 18px;
+    }
+
+    .cordi-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      padding: 38px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fffdf6;
+      color: var(--ink);
+      padding: 15px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--lisboa);
+      box-shadow: 0 0 0 4px rgba(238, 119, 47, 0.12);
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-box {
+      padding: 28px;
+      background: rgba(247, 244, 234, 0.08);
+      border: 1px solid var(--line-light);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--paper);
+    }
+
+    .info-box p {
+      color: var(--white-soft);
+    }
+
+    .footer {
+      padding: 34px 0;
+      background: var(--ink);
+      color: var(--white-soft);
+      border-top: 1px solid var(--line-light);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer .brand-mark {
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .footer .brand-name {
+      color: var(--paper);
+      font-size: 1.15rem;
+    }
+
+    .footer .brand-name span {
+      font-size: 1.45rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1040px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 6px;
+      }
+
+      .hero-grid,
+      .section-head,
+      .instruments-layout,
+      .about,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cordi-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .selection-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 80px 40px;
+      }
+
+      .hero-grid {
+        min-height: auto;
+      }
+
+      .services-grid,
+      .teachers-grid,
+      .videos-grid,
+      .store-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-copy {
+        padding: 80px 40px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .brand-name {
+        font-size: 1.2rem;
+      }
+
+      .brand-name span {
+        font-size: 1.5rem;
+      }
+
+      .hero-copy {
+        padding: 72px 24px;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 17vw, 5rem);
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .services-grid,
+      .instrument-grid,
+      .teachers-grid,
+      .videos-grid,
+      .store-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .instrument-feature {
+        min-height: 520px;
+      }
+
+      .hero-actions,
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .cordi-image-card {
+        padding: 12px;
+      }
+
+      .cordi-image-card::before {
+        left: -8px;
+        top: 18px;
+        width: 48px;
+        height: 48px;
+      }
+
+      .selection-quote {
+        padding-left: 18px;
+      }
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    .contact-toast {
+    position: fixed;
+    top: 104px;
+    left: 50%;
+    z-index: 300;
+    width: min(620px, calc(100% - 32px));
+    transform: translate(-50%, -18px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid rgba(238, 119, 47, 0.36);
+    border-left: 6px solid var(--lisboa);
+    box-shadow: 0 24px 70px rgba(20, 20, 20, 0.22);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  .contact-toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+
+  .contact-toast.success {
+    border-left-color: var(--ambar);
+  }
+
+  .contact-toast.error {
+    border-left-color: #be372d;
+  }
+
+  .contact-toast-content {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 14px;
+    align-items: start;
+    padding: 18px 20px;
+  }
+
+  .contact-toast-content strong {
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lisboa);
+  }
+
+  .contact-toast.success .contact-toast-content strong {
+    color: #747214;
+  }
+
+  .contact-toast.error .contact-toast-content strong {
+    color: #be372d;
+  }
+
+  .contact-toast-content p {
+    grid-column: 1 / 2;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  #contactToastClose {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 900;
+  }
+
+  .order-status-message.error {
+    border-color: rgba(190, 55, 45, 0.42);
+    background: rgba(190, 55, 45, 0.10);
+  }
+
+  .order-status-message.success {
+    border-color: rgba(182, 181, 65, 0.42);
+    background: rgba(182, 181, 65, 0.12);
+  }
+
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(247, 244, 234, 0.24);
+    color: rgba(247, 244, 234, 0.78);
+    background: transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: var(--negro-profundo);
+    background: var(--ambar);
+    border-color: var(--ambar);
+    transform: translateY(-2px);
+  }
+
+  .social-link svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+    fill: currentColor;
+  }
+  
+  </style>
+</head>
+<body>
+  <div id="contactToast" class="contact-toast" role="status" aria-live="polite">
+    <div class="contact-toast-content">
+      <strong id="contactToastTitle">Mensaje enviado</strong>
+      <p id="contactToastMessage">Tu mensaje fue enviado correctamente.</p>
+      <button id="contactToastClose" type="button" aria-label="Cerrar notificación">×</button>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Inicio Luthería San Agustín">
+        <span class="brand-mark"><img src="assets/logo_san_agustin_transparent.png" alt="Logo Luthería San Agustín"></span>
+        <span class="brand-name">Luthería Internacional <span>San Agustín</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#instrumentos">Instrumentos</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="#cordi">CORDI</a>
+        <a href="#profesores">Profesores</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow fade-up">Instrumentos de cuerda</p>
+          <h1 class="fade-up">Tradición, sonido y oficio <em>artesanal</em></h1>
+          <p class="hero-text fade-up">En Luthería Internacional San Agustín acompañamos a músicos, estudiantes y profesionales en el cuidado, ajuste, restauración y selección de instrumentos de cuerda frotada.</p>
+          <div class="hero-actions fade-up">
+            <a href="#contacto" class="btn btn-primary">Agendar consulta <span>→</span></a>
+            <a href="#servicios" class="btn btn-secondary">Ver servicios <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card fade-up">
+            <h3>Violín · Viola · Cello · Contrabajo</h3>
+            <p>Ajustes personalizados, mantenimiento preventivo y asesoría para encontrar el sonido que cada intérprete necesita.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Servicios</p>
+            <h2>Cuidado experto para cada instrumento</h2>
+          </div>
+          <p>Trabajamos con criterio técnico, sensibilidad musical y respeto por la identidad sonora de cada pieza. Cada intervención se realiza con diagnóstico previo y comunicación clara con el cliente.</p>
+        </div>
+
+        <div class="services-grid fade-up">
+          <article class="service">
+            <div class="service-number">01</div>
+            <h3>Reparación</h3>
+            <p>Corrección de daños estructurales, grietas, partes sueltas, desgaste y problemas que afectan la estabilidad o el sonido.</p>
+          </article>
+          <article class="service">
+            <div class="service-number">02</div>
+            <h3>Ajuste</h3>
+            <p>Optimización de puente, alma, clavijas, cejuela, cordal y altura de cuerdas para mejorar comodidad y respuesta.</p>
+          </article>
+          <article class="service">
+            <div class="service-number">03</div>
+            <h3>Mantenimiento</h3>
+            <p>Limpieza, revisión preventiva, hidratación y recomendaciones de cuidado para prolongar la vida útil del instrumento.</p>
+          </article>
+          <article class="service">
+            <div class="service-number">04</div>
+            <h3>Asesoría</h3>
+            <p>Acompañamiento para compra, selección de accesorios, diagnóstico de sonido y preparación para estudio o interpretación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instrumentos" class="section section-dark">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Instrumentos</p>
+            <h2>Especialistas en cuerda frotada</h2>
+          </div>
+          <p>Atendemos instrumentos de estudiantes, intérpretes avanzados y músicos profesionales, cuidando la relación entre construcción, ergonomía y proyección sonora.</p>
+        </div>
+
+        <div class="instruments-layout fade-up">
+          <article class="instrument-feature">
+            <h3>Sonido con carácter</h3>
+            <p>El ajuste correcto transforma la relación entre el músico y su instrumento.</p>
+          </article>
+
+          <div class="instrument-grid">
+            <article class="instrument-card">
+              <img src="assets/Violin.jpg" alt="Violín" />
+              <span>Instrumento</span>
+              <h3>Violín</h3>
+            </article>
+            <article class="instrument-card">
+              <img src="assets/Viola.jpg" alt="Viola" />
+              <span>Instrumento</span>
+              <h3>Viola</h3>
+            </article>
+            <article class="instrument-card">
+              <img src="assets/Cello.jpg" alt="Cello" />
+              <span>Instrumento</span>
+              <h3>Cello</h3>
+            </article>
+            <article class="instrument-card">
+              <img src="assets/Contrabajo.jpg" alt="Contrabajo" />
+              <span>Instrumento</span>
+              <h3>Contrabajo</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seleccion-instrumento" class="section instrument-selection">
+      <div class="container">
+        <div class="selection-panel fade-up">
+          <div>
+            <p class="section-kicker">Selección personalizada</p>
+            <h2>Un instrumento debe sentirse único</h2>
+          </div>
+
+          <div class="selection-quote">
+            <strong>La elección de un instrumento no debería ser una compra cualquiera: debe nacer del corazón, de la comodidad y del sonido que conecta con cada músico.</strong>
+            <p>Por eso invitamos a nuestros clientes a agendar una cita y conocer personalmente los instrumentos disponibles. En Luthería Internacional San Agustín le acompañamos en el proceso de selección para encontrar una pieza que se ajuste a su nivel, sensibilidad musical y forma de interpretar.</p>
+            <a href="#contacto" class="btn btn-primary">Agendar cita <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tienda" class="section">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Tienda online</p>
+            <h2>Catálogo para retiro presencial</h2>
+          </div>
+          <p>La tienda funciona como una página independiente con catálogo, carrito visual y generación de orden de compra para retiro presencial. No incluye pasarela de pago en esta etapa.</p>
+        </div>
+
+        <div class="store-grid fade-up">
+          <article class="store-card">
+            <div>
+              <p class="tag">Categorías</p>
+              <h3>Cuerdas, resinas, arcos, estuches y accesorios</h3>
+              <p>El catálogo se organiza únicamente con las categorías definidas para esta primera versión.</p>
+            </div>
+            <a href="tienda.html" class="text-link">Ir a la tienda <span>→</span></a>
+          </article>
+          <article class="store-card">
+            <div>
+              <p class="tag">Carrito</p>
+              <h3>Orden sin pago en línea</h3>
+              <p>El cliente agrega productos, revisa el total estimado y genera una solicitud para retiro presencial.</p>
+            </div>
+            <a href="tienda.html" class="text-link">Ver catálogo <span>→</span></a>
+          </article>
+          <article class="store-card">
+            <div>
+              <p class="tag">Retiro</p>
+              <h3>Confirmación manual</h3>
+              <p>La luthería valida disponibilidad, confirma la orden y coordina el retiro en el taller.</p>
+            </div>
+            <a href="tienda.html" class="text-link">Generar orden <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cordi" class="section section-indigo">
+      <div class="container">
+        <div class="cordi-layout">
+          <div class="cordi-copy fade-up">
+            <p class="section-kicker">Programa social</p>
+            <h2>¿Qué es CORDI?</h2>
+            <div class="ornament"></div>
+            <p><strong>CORDI</strong> es un programa social de Luthería Internacional San Agustín orientado a promover la educación musical costarricense.</p>
+            <p>Su objetivo es apoyar a jóvenes destacados por sus valores morales, talento musical y espíritu de superación, especialmente cuando cuentan con recursos limitados.</p>
+            <a href="#contacto" class="btn btn-primary">Consultar sobre CORDI <span>→</span></a>
+          </div>
+
+          <figure class="cordi-image-card fade-up">
+            <img src="assets/cordi-programa-social.avif" alt="Programa CORDI de Luthería San Agustín" />
+            <figcaption class="cordi-caption">CORDI impulsa oportunidades para jóvenes músicos con talento y compromiso.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="profesores" class="section">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Profesores colaboradores</p>
+            <h2>¿Necesitas un profesor?</h2>
+          </div>
+          <p>Contáctanos y te enviaremos una lista de los profesores que colaboran con Luthería San Agustín, según el instrumento, nivel y tipo de acompañamiento que estés buscando.</p>
+        </div>
+
+        <div class="store-grid fade-up">
+          <article class="store-card">
+            <div>
+              <p class="tag">Instrumento</p>
+              <h3>Clases para cuerda frotada</h3>
+              <p>Podemos orientarte con profesores de violín, viola, cello o contrabajo, según disponibilidad y ubicación.</p>
+            </div>
+            <a href="#contacto" class="text-link">Solicitar lista <span>→</span></a>
+          </article>
+
+          <article class="store-card">
+            <div>
+              <p class="tag">Nivel</p>
+              <h3>Desde inicio hasta repertorio</h3>
+              <p>Te ayudamos a encontrar una opción adecuada para estudiantes principiantes, intermedios o músicos que buscan reforzar técnica.</p>
+            </div>
+            <a href="#contacto" class="text-link">Consultar opciones <span>→</span></a>
+          </article>
+
+          <article class="store-card">
+            <div>
+              <p class="tag">Acompañamiento</p>
+              <h3>Recomendación personalizada</h3>
+              <p>Escríbenos tu instrumento, edad aproximada, nivel y zona; con esa información podremos enviarte contactos más adecuados.</p>
+            </div>
+            <a href="#contacto" class="text-link">Contactarnos <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section-dark">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div>
+            <p class="section-kicker">Contacto</p>
+            <h2>Agenda una visita a nuestra tienda</h2>
+          </div>
+          <p>Cuéntanos qué instrumento tienes, qué necesitas revisar y cómo podemos ayudarte. Te contactaremos para coordinar la atención.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel fade-up">
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <input id="contactName" type="text" placeholder="Nombre completo" maxlength="120" required />
+                <input id="contactPhone" type="tel" placeholder="Teléfono / WhatsApp" maxlength="20" inputmode="numeric" required />
+              </div>
+
+              <div class="form-row">
+                <input id="contactEmail" type="email" placeholder="Correo electrónico" maxlength="180" required />
+
+                <select id="contactInstrument" required>
+                  <option value="">Selecciona tu instrumento</option>
+                  <option value="Violin">Violín</option>
+                  <option value="Viola">Viola</option>
+                  <option value="Violoncello">Violoncello</option>
+                  <option value="Contrabajo">Contrabajo</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              <input id="contactSubject" type="text" placeholder="Asunto" maxlength="160" />
+
+              <textarea id="contactMessage" placeholder="Nota o mensaje" maxlength="2000" required></textarea>
+
+              <button type="submit" class="btn btn-primary">
+                Enviar mensaje <span>→</span>
+              </button>
+
+              <div id="contactStatusMessage" class="order-status-message"></div>
+            </form>
+          </div>
+
+          <aside class="contact-info fade-up">
+            <div class="map-frame">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.984585825378!2d-84.06079177002582!3d9.93524014486657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0e37f0fd91df7%3A0xc001ffe42be2ef38!2sLutheria%20Internacional%20San%20Agust%C3%ADn!5e0!3m2!1ses!2scr!4v1780037486980!5m2!1ses!2scr"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Ubicación de Luthería Internacional San Agustín en Google Maps">
+              </iframe>
+            </div>
+            <div class="info-box">
+              <strong>Atención</strong>
+              <p>Con cita previa para diagnóstico, ajuste, reparación y asesoría.</p>
+            </div>
+            <div class="info-box">
+              <strong>Correo</strong>
+              <p>sanagustinlutheria@gmail.com</p>
+            </div>
+            <div class="info-box">
+              <a href="https://wa.me/50662845319">
+                <strong>WhatsApp</strong>
+                <p>+506 6284-5319</p>
+              </a>
+              
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio Luthería San Agustín">
+        <span class="brand-mark"><img src="assets/logo_san_agustin_transparent.png" alt="Logo Luthería San Agustín"></span>
+        <span class="brand-name">Luthería Internacional <span>San Agustín</span></span>
+      </a>
+      <p>© 2026 Luthería Internacional San Agustín. Todos los derechos reservados.</p>
+      <div class="socials" aria-label="Redes sociales">
+        <a class="social-link" href="https://wa.me/50662845319" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.03 4.2a7.7 7.7 0 0 0-6.58 11.69l-.78 2.86 2.93-.77A7.7 7.7 0 1 0 12.03 4.2Zm0 1.55a6.15 6.15 0 1 1-3.13 11.45l-.22-.13-1.77.47.47-1.72-.15-.24a6.15 6.15 0 0 1 4.8-9.83Zm-2.1 2.9c-.13 0-.35.05-.54.26-.19.21-.71.69-.71 1.68 0 .99.73 1.95.83 2.08.1.14 1.4 2.23 3.47 3.03 1.72.68 2.07.54 2.45.51.37-.04 1.2-.49 1.37-.96.17-.47.17-.87.12-.96-.05-.09-.19-.14-.4-.24-.21-.1-1.24-.61-1.43-.68-.19-.07-.34-.1-.48.1-.14.21-.55.68-.68.82-.12.14-.25.16-.46.05-.21-.1-.89-.33-1.69-1.05-.62-.55-1.05-1.24-1.17-1.45-.12-.21-.01-.32.1-.43.1-.1.21-.24.32-.37.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.37-.05-.1-.48-1.16-.66-1.58-.17-.41-.35-.35-.48-.36h-.42Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link" href="https://www.instagram.com/lutheriasanagustin?igsh=MXR5ZGh2Mjd1a2hrMA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.4 4.4h9.2a3 3 0 0 1 3 3v9.2a3 3 0 0 1-3 3H7.4a3 3 0 0 1-3-3V7.4a3 3 0 0 1 3-3Zm0 1.6A1.4 1.4 0 0 0 6 7.4v9.2A1.4 1.4 0 0 0 7.4 18h9.2a1.4 1.4 0 0 0 1.4-1.4V7.4A1.4 1.4 0 0 0 16.6 6H7.4Zm4.6 2.55a3.45 3.45 0 1 1 0 6.9 3.45 3.45 0 0 1 0-6.9Zm0 1.55a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8Zm4.1-2.4a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/>
+          </svg>
+        </a>
+
+        <a class="social-link" href="https://www.facebook.com/share/1BZLFK9szE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.45 20v-7.25h2.43l.36-2.83h-2.79V8.12c0-.82.23-1.38 1.4-1.38h1.5V4.2a19.6 19.6 0 0 0-2.18-.12c-2.16 0-3.64 1.32-3.64 3.75v2.09H8.08v2.83h2.45V20h2.92Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    elements.forEach((element) => observer.observe(element));
+
+
+    const SUPABASE_URL = 'https://wibuanzmxkkdcaexbpnk.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpYnVhbnpteGtrZGNhZXhicG5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwMjY4NTgsImV4cCI6MjA5MzYwMjg1OH0.O9vr2S_jGhHZUvKJFkkTEDQxr3eEr5OhfF0uPIbSmtY';
+
+    const contactForm = document.getElementById('contactForm');
+    const contactStatusMessage = document.getElementById('contactStatusMessage');
+
+    const contactToast = document.getElementById('contactToast');
+    const contactToastTitle = document.getElementById('contactToastTitle');
+    const contactToastMessage = document.getElementById('contactToastMessage');
+    const contactToastClose = document.getElementById('contactToastClose');
+
+    let contactToastTimer;
+
+    const contactSupabaseHeaders = {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json'
+    };
+
+    function sanitizeContactSingleLine(value = '', maxLength = 120) {
+      return String(value ?? '')
+        .replace(/[<>]/g, '')
+        .replace(/[\u0000-\u001F\u007F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLength);
+    }
+
+    function sanitizeContactMultiLine(value = '', maxLength = 2000) {
+      return String(value ?? '')
+        .replace(/[<>]/g, '')
+        .replace(/\r\n/g, '\n')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+        .trim()
+        .slice(0, maxLength);
+    }
+
+    function sanitizeContactEmail(value = '') {
+      return String(value ?? '')
+        .trim()
+        .toLowerCase()
+        .slice(0, 180);
+    }
+
+    function sanitizeContactPhone(value = '') {
+      return String(value ?? '')
+        .replace(/\D/g, '')
+        .slice(0, 20);
+    }
+
+    function isValidContactEmail(value = '') {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    }
+
+    function isValidContactPhone(value = '') {
+      return /^[0-9]{8,}$/.test(value);
+    }
+
+    function isValidContactInstrument(value = '') {
+      return ['Violin', 'Viola', 'Violoncello', 'Contrabajo', 'Otro'].includes(value);
+    }
+
+    function showContactStatus(message, type = 'info') {
+      if (!contactStatusMessage) return;
+
+      contactStatusMessage.textContent = message;
+      contactStatusMessage.className = `order-status-message visible ${type}`;
+    }
+
+    function showContactToast(title, message, type = 'success') {
+      if (!contactToast || !contactToastTitle || !contactToastMessage) return;
+
+      contactToastTitle.textContent = title;
+      contactToastMessage.textContent = message;
+
+      contactToast.classList.remove('success', 'error', 'info');
+      contactToast.classList.add('visible', type);
+
+      clearTimeout(contactToastTimer);
+      contactToastTimer = setTimeout(() => {
+        contactToast.classList.remove('visible');
+      }, 5200);
+    }
+
+    if (contactToastClose) {
+      contactToastClose.addEventListener('click', () => {
+        contactToast.classList.remove('visible');
+        clearTimeout(contactToastTimer);
+      });
+    }
+
+    async function supabaseContactRpc(functionName, payload) {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${functionName}`, {
+        method: 'POST',
+        headers: contactSupabaseHeaders,
+        body: JSON.stringify(payload)
+      });
+
+      const text = await response.text();
+
+      if (!response.ok) {
+        let message = 'No se pudo enviar el mensaje.';
+
+        try {
+          const data = JSON.parse(text);
+          message = data.message || data.error || message;
+        } catch {
+          message = text || message;
+        }
+
+        throw new Error(message);
+      }
+
+      try {
+        return text ? JSON.parse(text) : null;
+      } catch {
+        return text;
+      }
+    }
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+
+        const payload = {
+          p_nombre: sanitizeContactSingleLine(document.getElementById('contactName').value, 120),
+          p_correo: sanitizeContactEmail(document.getElementById('contactEmail').value),
+          p_telefono: sanitizeContactPhone(document.getElementById('contactPhone').value),
+          p_instrumento: document.getElementById('contactInstrument').value,
+          p_asunto: sanitizeContactSingleLine(document.getElementById('contactSubject').value, 160),
+          p_mensaje: sanitizeContactMultiLine(document.getElementById('contactMessage').value, 2000),
+        };
+
+        if (payload.p_nombre.length < 2) {
+          showContactStatus('Ingresa tu nombre completo.', 'error');
+          showContactToast('Aviso', 'Ingresa tu nombre completo.', 'error');
+          return;
+        }
+
+        if (!isValidContactEmail(payload.p_correo)) {
+          showContactStatus('Ingresa un correo electrónico válido.', 'error');
+          showContactToast('Aviso', 'Ingresa un correo electrónico válido.', 'error');
+          return;
+        }
+
+        if (!isValidContactPhone(payload.p_telefono)) {
+          showContactStatus('El número de WhatsApp debe contener solo números y al menos 8 dígitos.', 'error');
+          showContactToast('Aviso', 'El número de WhatsApp debe contener solo números y al menos 8 dígitos.', 'error');
+          return;
+        }
+
+        if (!isValidContactInstrument(payload.p_instrumento)) {
+          showContactStatus('Selecciona el instrumento correspondiente.', 'error');
+          showContactToast('Aviso', 'Selecciona el instrumento correspondiente.', 'error');
+          return;
+        }
+
+        if (payload.p_mensaje.length < 5) {
+          showContactStatus('Escribe una nota para poder contactarte.', 'error');
+          showContactToast('Aviso', 'Escribe una nota para poder contactarte.', 'error');
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.innerHTML = 'Enviando mensaje...';
+
+        try {
+          await supabaseContactRpc('crear_contacto_web', payload);
+
+          contactForm.reset();
+
+          showContactStatus('Mensaje enviado correctamente. Te contactaremos pronto.', 'success');
+          showContactToast(
+            'Mensaje enviado',
+            'Tu mensaje fue enviado correctamente. Te contactaremos pronto.',
+            'success'
+          );
+        } catch (error) {
+          console.error(error);
+
+          showContactStatus(error.message || 'Hubo un problema al enviar el mensaje. Intenta nuevamente.', 'error');
+          showContactToast(
+            'Aviso',
+            error.message || 'Hubo un problema al enviar el mensaje. Intenta nuevamente.',
+            'error'
+          );
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalText;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
